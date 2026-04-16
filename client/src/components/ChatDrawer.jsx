@@ -18,7 +18,7 @@ export default function ChatDrawer() {
   return (
     <>
       {/* Floating button */}
-      <button onClick={handleOpen} style={styles.fab} title="Try the interview">
+      <button onClick={handleOpen} style={styles.fab} title="נסה את הראיון">
         💬
       </button>
 
@@ -29,7 +29,7 @@ export default function ChatDrawer() {
       <div style={{ ...styles.drawer, transform: open ? 'translateX(0)' : 'translateX(110%)' }}>
         {/* Drawer header */}
         <div style={styles.drawerHeader}>
-          <span style={styles.drawerTitle}>Try the Interview</span>
+          <span style={styles.drawerTitle}>נסה את הראיון</span>
           <button onClick={() => setOpen(false)} style={styles.closeBtn}>✕</button>
         </div>
 
@@ -38,10 +38,10 @@ export default function ChatDrawer() {
           {finished ? (
             <div style={styles.doneBox}>
               <div style={styles.doneIcon}>✅</div>
-              <p style={styles.doneText}>Interview complete!</p>
-              <p style={styles.doneSub}>The candidate was saved to the dashboard.</p>
+              <p style={styles.doneText}>הראיון הסתיים!</p>
+              <p style={styles.doneSub}>המועמד נשמר בלוח הבקרה.</p>
               <button onClick={() => { setFinished(false); }} style={styles.retryBtn}>
-                Start Again
+                התחל מחדש
               </button>
             </div>
           ) : (

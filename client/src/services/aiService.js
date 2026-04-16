@@ -1,26 +1,26 @@
 const SUMMARIES = [
-  'The candidate demonstrated strong communication skills and clear motivation. Answers were structured and showed genuine interest in the role.',
-  'A solid candidate with relevant experience. Responses were thoughtful, though some answers lacked specific examples.',
-  'The candidate showed enthusiasm and a good foundation. Some areas need further development but overall a promising profile.',
-  'Impressive responses with concrete examples and a clear career vision. The candidate appears well-prepared and highly motivated.',
+  'המועמד הפגין כישורי תקשורת חזקים ומוטיבציה ברורה. התשובות היו מובנות והראו עניין אמיתי בתפקיד.',
+  'מועמד מוצק עם ניסיון רלוונטי. התגובות היו מחושבות, אם כי חלק מהתשובות חסרו דוגמאות ספציפיות.',
+  'המועמד הראה התלהבות ובסיס טוב. חלק מהתחומים זקוקים לפיתוח נוסף אך בסך הכל פרופיל מבטיח.',
+  'תגובות מרשימות עם דוגמאות קונקרטיות וחזון קריירה ברור. המועמד נראה מוכן היטב ובעל מוטיבציה גבוהה.',
 ];
 
 const STRENGTHS_POOL = [
-  'Clear and confident communication',
-  'Strong problem-solving mindset',
-  'Relevant technical experience',
-  'Highly motivated and goal-oriented',
-  'Good self-awareness',
-  'Structured and logical thinking',
-  'Team player with leadership potential',
+  'תקשורת ברורה ובטוחה',
+  'חשיבת פתרון בעיות חזקה',
+  'ניסיון טכני רלוונטי',
+  'מוטיבציה גבוהה ומוכוון מטרה',
+  'מודעות עצמית טובה',
+  'חשיבה מובנית והגיונית',
+  'שחקן צוות עם פוטנציאל מנהיגות',
 ];
 
 const WEAKNESSES_POOL = [
-  'Could provide more concrete examples',
-  'Limited experience in certain areas',
-  'Answers were occasionally too brief',
-  'Needs to develop deeper technical knowledge',
-  'Could improve on long-term vision clarity',
+  'יכול לספק דוגמאות קונקרטיות יותר',
+  'ניסיון מוגבל בתחומים מסוימים',
+  'תשובות היו לעיתים קצרות מדי',
+  'צריך לפתח ידע טכני מעמיק יותר',
+  'יכול לשפר בהירות חזון לטווח ארוך',
 ];
 
 function pickRandom(arr, count) {

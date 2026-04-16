@@ -3,7 +3,7 @@ import { interviewQuestions, addCandidate } from '../services/mockData';
 import { analyzeConversation } from '../services/aiService';
 import { useSpeechRecorder } from '../hooks/useSpeechRecorder';
 
-const DONE_MESSAGE = 'Thank you for answering. If you are suitable, we will contact you.';
+const DONE_MESSAGE = 'תודה על תשובותיך. אם תהיה מתאים, ניצור איתך קשר.';
 
 export default function ChatInterview({ onConversationEnd, candidateInfo }) {
   const [messages, setMessages]         = useState([]);
@@ -117,27 +117,40 @@ export default function ChatInterview({ onConversationEnd, candidateInfo }) {
 
       {/* Header */}
       <div style={styles.header}>
-        <div style={styles.headerAvatar}>AI</div>
-        <div>
-          <div style={styles.headerName}>ScreenAI Interviewer</div>
-          <div style={styles.headerSub}>
-            {done
-              ? 'Interview complete'
-              : `Question ${Math.min(currentIndex + 1, interviewQuestions.length)} of ${interviewQuestions.length}`}
+        {/* זהות המראיין */}
+        <div style={styles.headerLeft}>
+          <div style={styles.headerAvatar}>AI</div>
+          <div>
+            <div style={styles.headerName}>מראיין ScreenAI</div>
+            <div style={styles.headerSub}>ראיון AI אוטומטי</div>
           </div>
         </div>
-        {isRecording && (
-          <div style={styles.recIndicator}>
-            <span style={styles.recDot} />
-            מקליט…
+
+        {/* סטטוס + התקדמות */}
+        <div style={styles.headerRight}>
+          {isRecording && (
+            <div style={styles.recIndicator}>
+              <span style={styles.recDot} />
+              מקליט…
+            </div>
+          )}
+          <div style={{
+            ...styles.progressChip,
+            background: done ? '#dcfce7' : '#f3f0ff',
+            color:      done ? '#16a34a' : '#7c3aed',
+            border:     done ? '1px solid #bbf7d0' : '1px solid #ddd6fe',
+          }}>
+            {done
+              ? 'הסתיים ✓'
+              : `${Math.min(currentIndex + 1, interviewQuestions.length)} / ${interviewQuestions.length}`}
           </div>
-        )}
+        </div>
       </div>
 
       {/* Feed */}
       <div style={styles.feed}>
         {messages.map((msg, i) => (
-          <div key={i} style={{ display: 'flex', justifyContent: msg.from === 'user' ? 'flex-end' : 'flex-start' }}>
+          <div key={i} style={{ display: 'flex', justifyContent: msg.from === 'user' ? 'flex-start' : 'flex-end' }}>
             {msg.from === 'bot' && <div style={styles.botAvatar}>AI</div>}
             <div style={msg.from === 'bot' ? styles.botBubble : styles.userBubble}>
               {msg.text}
@@ -150,7 +163,7 @@ export default function ChatInterview({ onConversationEnd, candidateInfo }) {
       {/* Warnings */}
       {!supported && (
         <div style={styles.warning}>
-          ⚠️ Speech recognition is not supported in this browser. Use Chrome or Edge.
+          ⚠️ זיהוי דיבור אינו נתמך בדפדפן זה. השתמש ב-Chrome או Edge.
         </div>
       )}
       {recError && (
@@ -159,43 +172,62 @@ export default function ChatInterview({ onConversationEnd, candidateInfo }) {
 
       {/* Input row */}
       <div style={styles.inputRow}>
-        {supported && (
-          <button
-            onClick={handleRecordClick}
-            disabled={done}
+
+        {/* Textarea + כפתור רמקול מוטבע */}
+        <div style={{
+          ...styles.textareaWrap,
+          border: isRecording ? '1.5px solid #d4a017' : '1.5px solid #ddd6fe',
+          boxShadow: isRecording ? '0 0 0 3px rgba(212,160,23,0.18)' : 'none',
+        }}>
+          <textarea
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder={done ? 'הראיון הסתיים.' : isRecording ? 'מאזין…' : 'הקלד או דבר…'}
+            disabled={isInputDisabled}
             style={{
-              ...styles.recBtn,
-              background: isRecording
-                ? 'linear-gradient(135deg, #ea580c, #c2410c)'
-                : 'linear-gradient(135deg, #dc2626, #b91c1c)',
+              ...styles.textarea,
+              color: isRecording ? '#92400e' : '#1f1535',
             }}
-          >
-            {isRecording ? '⏹ עצור' : '🎙 הקלט'}
-          </button>
-        )}
+          />
+          {supported && (
+            <button
+              onClick={handleRecordClick}
+              disabled={done}
+              title={isRecording ? 'עצור הקלטה' : 'התחל הקלטה'}
+              style={{
+                ...styles.recBtn,
+                boxShadow: isRecording
+                  ? '0 0 0 3px #d4a017, 0 0 0 6px rgba(212,160,23,0.22)'
+                  : '0 0 0 2px #ddd6fe',
+                animation: isRecording ? 'recPulse 1.2s ease-in-out infinite' : 'none',
+              }}
+            >
+              {isRecording ? (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#ea580c">
+                  <rect x="5" y="5" width="14" height="14" rx="2" />
+                </svg>
+              ) : (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#7c3aed">
+                  <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+                  <path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                </svg>
+              )}
+            </button>
+          )}
+        </div>
 
-        <div style={styles.divider} />
-
-        <textarea
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={handleKeyDown}
-          placeholder={done ? 'Interview completed.' : isRecording ? 'מאזין…' : 'Or type your answer…'}
-          disabled={isInputDisabled}
-          rows={2}
-          style={{
-            ...styles.textarea,
-            border: isRecording ? '1.5px solid #dc2626' : '1.5px solid #ddd6fe',
-            color: isRecording ? '#b91c1c' : '#1f1535',
-          }}
-        />
+        {/* כפתור שלח */}
         <button
           onClick={handleSend}
           disabled={!input.trim() || isInputDisabled}
           style={styles.sendBtn}
         >
-          שלח
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white" style={{ display: 'block' }}>
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
         </button>
+
       </div>
     </div>
   );
@@ -205,6 +237,8 @@ const styles = {
   wrapper: {
     display: 'flex',
     flexDirection: 'column',
+    width: '100%',
+    maxWidth: '560px',
     height: '540px',
     background: '#fff',
     borderRadius: '16px',
@@ -215,17 +249,28 @@ const styles = {
   header: {
     display: 'flex',
     alignItems: 'center',
-    gap: '0.75rem',
-    padding: '0.9rem 1.25rem',
+    justifyContent: 'space-between',
+    padding: '0.85rem 1.25rem',
     borderBottom: '1px solid #f3f0ff',
     borderTop: '3px solid transparent',
     backgroundImage: 'linear-gradient(to right, #faf5ff, #fefce8), linear-gradient(90deg, #7c3aed, #d4a017)',
     backgroundOrigin: 'border-box',
     backgroundClip: 'padding-box, border-box',
+    flexShrink: 0,
+  },
+  headerLeft: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '0.75rem',
+  },
+  headerRight: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '0.6rem',
   },
   headerAvatar: {
-    width: '36px',
-    height: '36px',
+    width: '38px',
+    height: '38px',
     borderRadius: '50%',
     background: 'linear-gradient(135deg, #7c3aed, #a855f7)',
     color: '#fff',
@@ -237,24 +282,35 @@ const styles = {
     boxShadow: '0 0 0 2px #d4a017',
     flexShrink: 0,
   },
-  headerName: { fontWeight: 700, fontSize: '0.9rem', color: '#1f1535' },
-  headerSub:  { fontSize: '0.75rem', color: '#7c6f8e' },
-  recIndicator: {
-    marginLeft: 'auto',
-    display: 'flex',
-    alignItems: 'center',
-    gap: '0.4rem',
+  headerName: { fontWeight: 700, fontSize: '0.9rem', color: '#1f1535', lineHeight: 1.3 },
+  headerSub:  { fontSize: '0.72rem', color: '#7c6f8e', marginTop: '1px' },
+  progressChip: {
+    padding: '0.28rem 0.75rem',
+    borderRadius: '999px',
     fontSize: '0.78rem',
     fontWeight: 700,
+    letterSpacing: '0.02em',
+    transition: 'background 0.2s, color 0.2s',
+  },
+  recIndicator: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '0.35rem',
+    fontSize: '0.75rem',
+    fontWeight: 700,
     color: '#dc2626',
+    background: 'rgba(220,38,38,0.07)',
+    padding: '0.25rem 0.6rem',
+    borderRadius: '999px',
+    border: '1px solid rgba(220,38,38,0.2)',
   },
   recDot: {
-    width: '8px',
-    height: '8px',
+    width: '7px',
+    height: '7px',
     borderRadius: '50%',
     background: '#dc2626',
     display: 'inline-block',
-    animation: 'pulse 1s infinite',
+    animation: 'recPulse 1s ease-in-out infinite',
   },
   feed: {
     flex: 1,
@@ -277,7 +333,7 @@ const styles = {
     justifyContent: 'center',
     flexShrink: 0,
     alignSelf: 'flex-end',
-    marginRight: '0.5rem',
+    marginLeft: '0.5rem',
     marginBottom: '2px',
   },
   botBubble: {
@@ -286,7 +342,7 @@ const styles = {
     border: '1px solid #ede9fe',
     color: '#1f1535',
     padding: '0.7rem 1rem',
-    borderRadius: '0 14px 14px 14px',
+    borderRadius: '14px 0 14px 14px',
     fontSize: '0.875rem',
     lineHeight: 1.55,
   },
@@ -295,7 +351,7 @@ const styles = {
     background: 'linear-gradient(135deg, #7c3aed, #6d28d9)',
     color: '#fff',
     padding: '0.7rem 1rem',
-    borderRadius: '14px 14px 0 14px',
+    borderRadius: '14px 14px 14px 0',
     fontSize: '0.875rem',
     lineHeight: 1.55,
   },
@@ -314,48 +370,60 @@ const styles = {
     background: '#faf8ff',
     alignItems: 'flex-end',
   },
-  recBtn: {
-    padding: '0.6rem 1rem',
-    borderRadius: '10px',
-    border: 'none',
-    color: '#fff',
-    fontWeight: 700,
-    fontSize: '0.82rem',
-    cursor: 'pointer',
-    whiteSpace: 'nowrap',
-    boxShadow: '0 2px 8px rgba(220,38,38,0.25)',
-    flexShrink: 0,
-  },
-  divider: {
-    width: '1px',
-    height: '36px',
-    background: '#e9e4f7',
-    alignSelf: 'center',
-    flexShrink: 0,
+  textareaWrap: {
+    flex: 1,
+    position: 'relative',
+    display: 'flex',
+    alignItems: 'center',
+    borderRadius: '12px',
+    background: '#fff',
+    transition: 'border 0.15s, box-shadow 0.15s',
+    overflow: 'hidden',
   },
   textarea: {
     flex: 1,
-    padding: '0.6rem 0.85rem',
-    borderRadius: '10px',
+    padding: '0.65rem 3rem 0.65rem 0.9rem',
+    border: 'none',
+    outline: 'none',
     fontSize: '0.875rem',
     resize: 'none',
-    outline: 'none',
     fontFamily: 'inherit',
-    background: '#fff',
+    background: 'transparent',
     lineHeight: 1.5,
-    transition: 'border 0.15s',
+    color: '#1f1535',
+    height: '52px',
+    overflowY: 'auto',
+  },
+  recBtn: {
+    position: 'absolute',
+    left: '0.5rem',
+    width: '36px',
+    height: '36px',
+    borderRadius: '50%',
+    border: 'none',
+    background: '#fff',
+    cursor: 'pointer',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+    transition: 'box-shadow 0.15s',
+    padding: 0,
   },
   sendBtn: {
-    padding: '0.6rem 1.2rem',
-    borderRadius: '10px',
+    width: '44px',
+    height: '44px',
+    borderRadius: '50%',
     border: 'none',
     background: 'linear-gradient(135deg, #7c3aed, #6d28d9)',
     color: '#fff',
-    fontWeight: 700,
-    fontSize: '0.875rem',
     cursor: 'pointer',
-    boxShadow: '0 2px 8px rgba(124,58,237,0.25)',
-    whiteSpace: 'nowrap',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
     flexShrink: 0,
+    boxShadow: '0 2px 8px rgba(124,58,237,0.3)',
+    transition: 'opacity 0.15s',
+    padding: 0,
   },
 };

@@ -8,7 +8,7 @@ export default function AppHeader({ subtitle }) {
       <span className={styles.brand}>ScreenAI</span>
       {subtitle && <span className={styles.subtitle}>{subtitle}</span>}
       <button className={styles.recruiterBtn} onClick={() => navigate('/dashboard')}>
-        Recruiter Portal →
+        פורטל מגייסים ←
       </button>
     </header>
   );

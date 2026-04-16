@@ -179,7 +179,7 @@
 
 .table th {
   padding: 1rem 1.25rem;
-  text-align: left;
+  text-align: right;
   font-weight: 700;
   color: #6d28d9;
   font-size: 0.75rem;
@@ -200,8 +200,8 @@
 
 .row:hover {
   background: #faf5ff;
-  /* gold left flash on hover */
-  box-shadow: inset 3px 0 0 #d4a017;
+  /* gold right flash on hover (RTL) */
+  box-shadow: inset -3px 0 0 #d4a017;
 }
 
 .row:last-child td {

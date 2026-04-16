@@ -9,6 +9,8 @@ const PRIORITY_COLORS = {
   low:    { bg: '#fee2e2', color: '#dc2626' },
 };
 
+const PRIORITY_LABELS = { high: 'גבוהה', medium: 'בינונית', low: 'נמוכה' };
+
 export default function Dashboard() {
   const navigate = useNavigate();
   const [filter, setFilter]   = useState('all');
@@ -42,16 +44,16 @@ export default function Dashboard() {
   }, [filter]);
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} dir="rtl">
 
       {/* Header */}
       <div className={styles.header}>
         <div className={styles.titleGroup}>
-          <h1 className={styles.title}>Candidates Dashboard</h1>
-          <p className={styles.subtitle}>Pre-screening results and priority ranking</p>
+          <h1 className={styles.title}>לוח מועמדים</h1>
+          <p className={styles.subtitle}>תוצאות סינון מוקדם ודירוג עדיפויות</p>
         </div>
         <button onClick={handleExport} style={exportBtn}>
-          {showJSON ? 'Hide JSON' : '⬇ Export JSON'}
+          {showJSON ? 'הסתר JSON' : '⬇ יצוא JSON'}
         </button>
       </div>
 
@@ -59,10 +61,10 @@ export default function Dashboard() {
         <div style={jsonBox}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.6rem' }}>
             <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#7c3aed' }}>
-              Conversations JSON — copy and send to AI
+              שיחות JSON — העתק ושלח ל-AI
             </span>
             <button onClick={handleCopy} style={copyBtn}>
-              {copied ? '✓ Copied!' : 'Copy'}
+              {copied ? '✓ הועתק!' : 'העתק'}
             </button>
           </div>
           <pre style={jsonPre}>
@@ -73,29 +75,29 @@ export default function Dashboard() {
 
       {/* Summary Cards */}
       <div className={styles.cards}>
-        <StatCard label="Total Candidates" value={stats.total}   accent="#7c3aed" />
-        <StatCard label="Above 80%"        value={stats.above80} accent="#16a34a" />
-        <StatCard label="50 – 80%"         value={stats.mid}     accent="#d4a017" />
-        <StatCard label="Below 50%"        value={stats.below50} accent="#dc2626" />
+        <StatCard label="סה״כ מועמדים" value={stats.total}   accent="#7c3aed" />
+        <StatCard label="מעל 80%"      value={stats.above80} accent="#16a34a" />
+        <StatCard label="50 – 80%"     value={stats.mid}     accent="#d4a017" />
+        <StatCard label="מתחת ל-50%"  value={stats.below50} accent="#dc2626" />
       </div>
 
       {/* Filters */}
       <div className={styles.filters}>
-        <FilterBtn active={filter === 'all'}     onClick={() => setFilter('all')}>All</FilterBtn>
-        <FilterBtn active={filter === 'above80'} onClick={() => setFilter('above80')}>Score &gt; 80</FilterBtn>
-        <FilterBtn active={filter === 'above50'} onClick={() => setFilter('above50')}>Score &gt; 50</FilterBtn>
+        <FilterBtn active={filter === 'all'}     onClick={() => setFilter('all')}>הכל</FilterBtn>
+        <FilterBtn active={filter === 'above80'} onClick={() => setFilter('above80')}>ציון &gt; 80</FilterBtn>
+        <FilterBtn active={filter === 'above50'} onClick={() => setFilter('above50')}>ציון &gt; 50</FilterBtn>
       </div>
 
       {/* Table */}
-      <div className={styles.tableWrap}>
+      <div className={styles.tableWrap} dir="rtl">
         <table className={styles.table}>
           <thead>
             <tr>
-              <th>Full Name</th>
-              <th>Phone</th>
-              <th>Email</th>
-              <th>Score</th>
-              <th>Priority</th>
+              <th>שם מלא</th>
+              <th>טלפון</th>
+              <th>אימייל</th>
+              <th>ציון</th>
+              <th>עדיפות</th>
             </tr>
           </thead>
           <tbody>
@@ -107,7 +109,7 @@ export default function Dashboard() {
                 <td><ScoreBar score={c.score} /></td>
                 <td>
                   <span className={styles.badge} style={PRIORITY_COLORS[c.priority]}>
-                    {c.priority}
+                    {PRIORITY_LABELS[c.priority] || c.priority}
                   </span>
                 </td>
               </tr>

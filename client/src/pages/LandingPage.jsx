@@ -12,10 +12,10 @@ export default function LandingPage() {
 
   function validate() {
     const e = {};
-    if (!form.fullName.trim()) e.fullName = 'Name is required';
+    if (!form.fullName.trim()) e.fullName = 'שם הוא שדה חובה';
     if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
-      e.email = 'Valid email required';
-    if (!form.phone.trim()) e.phone = 'Phone is required';
+      e.email = 'נדרשת כתובת אימייל תקינה';
+    if (!form.phone.trim()) e.phone = 'טלפון הוא שדה חובה';
     return e;
   }
 
@@ -35,24 +35,24 @@ export default function LandingPage() {
   }
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} dir="rtl">
       <AppHeader />
       <div className={styles.body}>
       <div className={styles.card}>
         <div className={styles.logo}>ScreenAI</div>
-        <h1 className={styles.title}>Welcome to your interview</h1>
-        <p className={styles.subtitle}>Please fill in your details to begin</p>
+        <h1 className={styles.title}>ברוך הבא לראיון שלך</h1>
+        <p className={styles.subtitle}>אנא מלא את הפרטים שלך כדי להתחיל</p>
 
         <form onSubmit={handleSubmit} className={styles.form}>
           <Field
-            label="Full Name"
+            label="שם מלא"
             value={form.fullName}
             onChange={handleChange('fullName')}
             error={errors.fullName}
-            placeholder="Your full name"
+            placeholder="השם המלא שלך"
           />
           <Field
-            label="Email"
+            label="אימייל"
             type="email"
             value={form.email}
             onChange={handleChange('email')}
@@ -60,7 +60,7 @@ export default function LandingPage() {
             placeholder="you@example.com"
           />
           <Field
-            label="Phone"
+            label="טלפון"
             type="tel"
             value={form.phone}
             onChange={handleChange('phone')}
@@ -68,7 +68,7 @@ export default function LandingPage() {
             placeholder="+972-50-000-0000"
           />
           <button type="submit" className={styles.submit}>
-            Start Interview →
+            התחל ראיון ←
           </button>
         </form>
       </div>

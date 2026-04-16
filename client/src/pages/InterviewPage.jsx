@@ -19,17 +19,17 @@ export default function InterviewPage() {
   }
 
   return (
-    <div className={styles.page}>
-      <AppHeader subtitle={`Welcome, ${candidateInfo.fullName}`} />
+    <div className={styles.page} dir="rtl">
+      <AppHeader subtitle={`ברוך הבא, ${candidateInfo.fullName}`} />
 
       <div className={styles.body}>
         {done ? (
           <div className={styles.doneCard}>
             <div className={styles.doneIcon}>✅</div>
-            <h2 className={styles.doneTitle}>Thank you!</h2>
+            <h2 className={styles.doneTitle}>תודה רבה!</h2>
             <p className={styles.doneSub}>
-              Your interview has been submitted successfully.<br />
-              We'll review your answers and be in touch soon.
+              הראיון שלך נשלח בהצלחה.<br />
+              נבחן את תשובותיך ונחזור אליך בקרוב.
             </p>
           </div>
         ) : (

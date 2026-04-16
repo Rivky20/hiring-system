@@ -116,7 +116,7 @@
 }
 
 .priorityBadge {
-  margin-left: auto;
+  margin-right: auto;
   padding: 0.3rem 0.9rem;
   border-radius: 999px;
   font-size: 0.78rem;
@@ -202,10 +202,10 @@
   font-weight: 800;
   color: #1f1535;
   margin: 0 0 1.1rem;
-  padding: 0 0 0.65rem 0.85rem;
+  padding: 0 0.85rem 0.65rem 0;
   border-bottom: 1px solid #f3f0ff;
-  /* gold left accent */
-  border-left: 3px solid #d4a017;
+  /* gold right accent (RTL) */
+  border-right: 3px solid #d4a017;
   letter-spacing: 0.2px;
 }
 
@@ -218,7 +218,7 @@
   padding: 0.9rem 1rem;
   background: #faf8ff;
   border-radius: 8px;
-  border-left: 3px solid #a855f7;
+  border-right: 3px solid #a855f7;
 }
 
 .swGrid {
@@ -338,7 +338,7 @@
   font-size: 0.875rem;
   color: #1f1535;
   font-weight: 600;
-  text-align: left;
+  text-align: right;
   gap: 1rem;
   transition: color 0.15s;
 }
@@ -358,7 +358,7 @@
   font-weight: 800;
   padding: 0.1rem 0.5rem;
   border-radius: 4px;
-  margin-right: 0.5rem;
+  margin-left: 0.5rem;
   letter-spacing: 0.2px;
 }
 
@@ -374,10 +374,10 @@
   font-size: 0.875rem;
   color: #4b5563;
   line-height: 1.65;
-  /* gold left accent on open answer */
-  border-left: 3px solid rgba(212, 160, 23, 0.5);
-  padding-left: 1rem;
-  margin-left: 0.1rem;
-  background: linear-gradient(to right, rgba(212, 160, 23, 0.04), transparent 50%);
-  border-radius: 0 6px 6px 0;
+  /* gold right accent on open answer (RTL) */
+  border-right: 3px solid rgba(212, 160, 23, 0.5);
+  padding-right: 1rem;
+  margin-right: 0.1rem;
+  background: linear-gradient(to left, rgba(212, 160, 23, 0.04), transparent 50%);
+  border-radius: 6px 0 0 6px;
 }

@@ -15,6 +15,9 @@ const PRIORITY_COLORS = {
   low:    { bg: '#fee2e2', color: '#dc2626' },
 };
 
+const PRIORITY_LABELS = { high: 'גבוהה', medium: 'בינונית', low: 'נמוכה' };
+const PARAM_VALUE_LABELS = { High: 'גבוה', Medium: 'בינוני', Low: 'נמוך' };
+
 export default function CandidateAnalysis() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -23,8 +26,8 @@ export default function CandidateAnalysis() {
   if (!candidate) {
     return (
       <div className={styles.page}>
-        <p>Candidate not found.</p>
-        <button onClick={() => navigate('/dashboard')}>← Back</button>
+        <p>מועמד לא נמצא.</p>
+        <button onClick={() => navigate('/dashboard')}>← חזרה</button>
       </div>
     );
   }
@@ -33,10 +36,10 @@ export default function CandidateAnalysis() {
   const scoreColor = score > 80 ? '#16a34a' : score >= 50 ? '#d4a017' : '#dc2626';
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} dir="rtl">
 
       <button className={styles.back} onClick={() => navigate('/dashboard')}>
-        ← Back to Dashboard
+        ← חזרה ללוח הבקרה
       </button>
 
       {/* Top: info + score */}
@@ -53,7 +56,7 @@ export default function CandidateAnalysis() {
             </div>
           </div>
           <span className={styles.priorityBadge} style={PRIORITY_COLORS[priority]}>
-            {priority} priority
+            עדיפות {PRIORITY_LABELS[priority] || priority}
           </span>
         </div>
 
@@ -63,18 +66,18 @@ export default function CandidateAnalysis() {
             <span style={{ color: scoreColor }}>{score}</span>
             <small>/ 100</small>
           </div>
-          <p className={styles.scoreLabel}>Match Score</p>
+          <p className={styles.scoreLabel}>ציון התאמה</p>
         </div>
       </div>
 
       {/* AI Summary */}
       <div className={styles.card}>
-        <h3 className={styles.sectionTitle}>AI Summary</h3>
+        <h3 className={styles.sectionTitle}>סיכום AI</h3>
         <p className={styles.summaryText}>{aiSummary}</p>
 
         <div className={styles.swGrid}>
           <div className={styles.swBox}>
-            <h4 className={styles.swTitle} style={{ color: '#16a34a' }}>Strengths</h4>
+            <h4 className={styles.swTitle} style={{ color: '#16a34a' }}>חוזקות</h4>
             <ul className={styles.swList}>
               {strengths.map((s, i) => (
                 <li key={i} className={styles.swItem}>
@@ -85,7 +88,7 @@ export default function CandidateAnalysis() {
             </ul>
           </div>
           <div className={styles.swBox}>
-            <h4 className={styles.swTitle} style={{ color: '#dc2626' }}>Weaknesses</h4>
+            <h4 className={styles.swTitle} style={{ color: '#dc2626' }}>חולשות</h4>
             <ul className={styles.swList}>
               {weaknesses.map((w, i) => (
                 <li key={i} className={styles.swItem}>
@@ -100,7 +103,7 @@ export default function CandidateAnalysis() {
 
       {/* Parameters */}
       <div className={styles.card}>
-        <h3 className={styles.sectionTitle}>Evaluation Parameters</h3>
+        <h3 className={styles.sectionTitle}>פרמטרי הערכה</h3>
         <table className={styles.paramTable}>
           <tbody>
             {parameters.map((p) => (
@@ -108,7 +111,7 @@ export default function CandidateAnalysis() {
                 <td className={styles.paramLabel}>{p.label}</td>
                 <td>
                   <span className={styles.paramBadge} style={PARAM_COLORS[p.value]}>
-                    {p.value}
+                    {PARAM_VALUE_LABELS[p.value] || p.value}
                   </span>
                 </td>
               </tr>
@@ -119,7 +122,7 @@ export default function CandidateAnalysis() {
 
       {/* Q&A */}
       <div className={styles.card}>
-        <h3 className={styles.sectionTitle}>Questions & Answers</h3>
+        <h3 className={styles.sectionTitle}>שאלות ותשובות</h3>
         <div className={styles.accordion}>
           {qa.map((item, i) => (
             <AccordionItem key={i} question={item.question} answer={item.answer} index={i + 1} />
