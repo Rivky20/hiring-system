@@ -3,14 +3,15 @@ import { useState, useRef, useCallback, useEffect } from 'react';
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 export function useSpeechRecorder(lang = 'he-IL') {
-  const [isRecording, setIsRecording]       = useState(false);
-  const [transcript, setTranscript]         = useState('');
-  const [interim, setInterim]               = useState('');
-  const [supported]                         = useState(() => !!SpeechRecognition);
+  const [isRecording, setIsRecording] = useState(false);
+  const [transcript, setTranscript]   = useState('');
+  const [interim, setInterim]         = useState('');
+  const [error, setError]             = useState('');
+  const [supported]                   = useState(() => !!SpeechRecognition);
 
   const recognitionRef  = useRef(null);
-  const finalRef        = useRef('');   // accumulate final parts across pauses
-  const onStopCallback  = useRef(null); // called when recognition fully ends
+  const finalRef        = useRef('');
+  const onStopCallback  = useRef(null);
 
   const start = useCallback(() => {
     if (!SpeechRecognition) return;
@@ -18,11 +19,12 @@ export function useSpeechRecorder(lang = 'he-IL') {
     finalRef.current = '';
     setTranscript('');
     setInterim('');
+    setError('');
 
     const rec = new SpeechRecognition();
-    rec.lang            = lang;
-    rec.continuous      = true;
-    rec.interimResults  = true;
+    rec.lang           = lang;
+    rec.continuous     = true;
+    rec.interimResults = true;
     recognitionRef.current = rec;
 
     rec.onresult = (e) => {
@@ -40,7 +42,9 @@ export function useSpeechRecorder(lang = 'he-IL') {
     };
 
     rec.onerror = (e) => {
-      console.error('Speech recognition error:', e.error);
+      if (e.error === 'not-allowed') {
+        setError('Microphone access denied. Please allow microphone in browser settings.');
+      }
       setIsRecording(false);
     };
 
@@ -68,10 +72,10 @@ export function useSpeechRecorder(lang = 'he-IL') {
     setTranscript('');
     setInterim('');
     setIsRecording(false);
+    setError('');
   }, []);
 
-  // cleanup on unmount
   useEffect(() => () => recognitionRef.current?.stop(), []);
 
-  return { isRecording, transcript, interim, supported, start, stop, reset };
+  return { isRecording, transcript, interim, supported, error, start, stop, reset };
 }

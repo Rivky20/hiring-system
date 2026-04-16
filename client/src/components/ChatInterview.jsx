@@ -5,7 +5,7 @@ import { useSpeechRecorder } from '../hooks/useSpeechRecorder';
 
 const DONE_MESSAGE = 'Thank you for answering. If you are suitable, we will contact you.';
 
-export default function ChatInterview({ onConversationEnd }) {
+export default function ChatInterview({ onConversationEnd, candidateInfo }) {
   const [messages, setMessages]         = useState([]);
   const [answers, setAnswers]           = useState([]);
   const [input, setInput]               = useState('');
@@ -14,7 +14,7 @@ export default function ChatInterview({ onConversationEnd }) {
   const [aiResult, setAiResult]         = useState(null);
   const bottomRef = useRef(null);
 
-  const { isRecording, transcript, interim, supported, start, stop, reset } = useSpeechRecorder('he-IL');
+  const { isRecording, transcript, interim, supported, error: recError, start, stop, reset } = useSpeechRecorder('he-IL');
 
   // First question on mount
   useEffect(() => {
@@ -68,9 +68,9 @@ export default function ChatInterview({ onConversationEnd }) {
 
         addCandidate({
           id: conversationData.candidateId,
-          fullName: 'New Candidate',
-          phone: '+972-00-000-0000',
-          email: 'candidate@temp.com',
+          fullName: candidateInfo?.fullName || 'New Candidate',
+          phone: candidateInfo?.phone || '+972-00-000-0000',
+          email: candidateInfo?.email || 'candidate@temp.com',
           score: result.score,
           priority: result.priority,
           aiSummary: result.summary,
@@ -88,11 +88,11 @@ export default function ChatInterview({ onConversationEnd }) {
 
   function handleRecordClick() {
     if (isRecording) {
-      // Stop → wait for onend → auto-submit via callback
       stop((finalTranscript) => {
-        if (finalTranscript.trim()) submitAnswer(finalTranscript);
+        setInput(finalTranscript); // populate field for editing, don't auto-submit
       });
     } else {
+      setInput('');
       start();
     }
   }
@@ -147,11 +147,14 @@ export default function ChatInterview({ onConversationEnd }) {
         <div ref={bottomRef} />
       </div>
 
-      {/* Not supported warning */}
+      {/* Warnings */}
       {!supported && (
         <div style={styles.warning}>
           ⚠️ Speech recognition is not supported in this browser. Use Chrome or Edge.
         </div>
+      )}
+      {recError && (
+        <div style={styles.warning}>{recError}</div>
       )}
 
       {/* Input row */}
